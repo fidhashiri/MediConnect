@@ -1,0 +1,322 @@
+
+import './App.css'
+
+const doctors = [
+  {
+    name: 'Dr. Victoria Parker',
+    specialty: 'Gynecologist',
+    qualification: 'MD Gynecology',
+    experience: '6+ years',
+    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500'
+  },
+  {
+    name: 'Dr. Paul Malone',
+    specialty: 'Endocrinologist',
+    qualification: 'MD Endocrinology',
+    experience: '8+ years',
+    image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500'
+  },
+  {
+    name: 'Dr. Pedro Gonzales',
+    specialty: 'General Surgeon',
+    qualification: 'MD General Surgery',
+    experience: '10+ years',
+    image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500'
+  },
+  {
+    name: 'Dr. Michael Reynolds',
+    specialty: 'Pediatrician',
+    qualification: 'MD Pediatrics',
+    experience: '7+ years',
+    image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500'
+  },
+  {
+    name: 'Dr. Emily Adams',
+    specialty: 'Dermatologist',
+    qualification: 'MD Dermatology',
+    experience: '6+ years',
+    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500'
+  },
+  {
+    name: 'Dr. Michael Robert',
+    specialty: 'Orthopedician',
+    qualification: 'MD Orthopedics',
+    experience: '9+ years',
+    image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500'
+  }
+]
+
+function App() {
+  return (
+    <div className="website">
+
+      {/* NAVIGATION */}
+      <header className="navbar">
+
+        <a href="#home" className="brand">
+          <span className="brand-icon">✚</span>
+          <span>
+            <strong>MEDICONNECT</strong>
+            <small>HOSPITAL & HEALTHCARE</small>
+          </span>
+        </a>
+
+        <nav className="nav-links">
+          <a href="#home">HOME</a>
+          <a href="#about">ABOUT US</a>
+          <a href="#services">SERVICES</a>
+          <a href="#doctors">DOCTORS</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+
+        <a href="#doctors" className="nav-btn">
+          ▦ BOOK APPOINTMENT
+        </a>
+
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="hero" id="home">
+
+        <div className="hero-content">
+
+          <span className="eyebrow">
+            EXPERT CARE. EVERY TIME.
+          </span>
+
+          <h1>
+            Compassionate Care.
+            <br />
+            Better Every Day.
+          </h1>
+
+          <div className="heading-line"></div>
+
+          <p>
+            Advanced technology. Expert doctors. Personalized care.
+            Here for you and your family, every step of the way.
+          </p>
+
+          <a href="#doctors" className="hero-btn">
+            BOOK AN APPOINTMENT <span>→</span>
+          </a>
+
+</div>
+<div className="features">
+
+  <div className="feature">
+    <img src="/images/patient-first.png" alt="Patient First" />
+    <h4>PATIENT FIRST</h4>
+    <p>Your health and well-being come first</p>
+  </div>
+
+  <div className="feature">
+    <img src="/images/expert-team.png" alt="Expert Team" />
+    <h4>EXPERT TEAM</h4>
+    <p>Highly qualified doctors and medical staff</p>
+  </div>
+
+  <div className="feature">
+    <img src="/images/medical-shield.png" alt="Advanced Care" />
+    <h4>ADVANCED CARE</h4>
+    <p>Modern technology and medical facilities</p>
+  </div>
+
+  <div className="feature">
+    <img src="/images/heart-pulse.png" alt="24/7 Support" />
+    <h4>24/7 SUPPORT</h4>
+    <p>Round-the-clock care when you need it most</p>
+  </div>
+
+</div>
+
+<div className="hero-image">
+  <img
+    src="/hero-doctor.webp"
+    alt="MediConnect doctor"
+  />
+  <div className="image-gradient"></div>
+</div>
+
+      </section>
+
+      {/* HOSPITAL STATISTICS */}
+      <section className="stats">
+
+        <div className="stat-item">
+          <span className="stat-icon">♡</span>
+          <div>
+            <small>Trusted by</small>
+            <h2>50,000+</h2>
+            <p>Patients</p>
+          </div>
+        </div>
+
+        <div className="stat-item">
+          <span className="stat-icon">♧</span>
+          <div>
+            <h2>250+</h2>
+            <p>Expert Doctors</p>
+          </div>
+        </div>
+
+        <div className="stat-item">
+          <span className="stat-icon">✚</span>
+          <div>
+            <h2>20+</h2>
+            <p>Departments</p>
+          </div>
+        </div>
+
+        <div className="stat-item">
+          <span className="stat-icon">☆</span>
+          <div>
+            <h2>15+</h2>
+            <p>Years of Excellence</p>
+          </div>
+        </div>
+
+        <div className="stat-message">
+          <h3>Your health.<br />Our commitment.</h3>
+          <p>Together, for a healthier tomorrow.</p>
+        </div>
+
+      </section>
+
+      {/* SERVICES */}
+     
+{/* MEDICAL SPECIALTIES */}
+<section className="services" id="services">
+
+  <span className="section-label">WHAT WE OFFER</span>
+
+  <h2>Our Medical Specialties</h2>
+
+  <p>
+    Comprehensive healthcare services delivered by experienced specialists.
+  </p>
+
+  <div className="service-container">
+
+    <div className="service-card">
+      <span>❤️</span>
+      <h3>Cardiology</h3>
+      <p>Advanced diagnosis and treatment for heart-related conditions.</p>
+    </div>
+
+    <div className="service-card">
+      <span>🧠</span>
+      <h3>Neurology</h3>
+      <p>Expert care for brain, spinal cord and nervous system disorders.</p>
+    </div>
+
+    <div className="service-card">
+      <span>🦷</span>
+      <h3>Dentistry</h3>
+      <p>Complete dental care, oral health and smile treatments.</p>
+    </div>
+
+    <div className="service-card">
+      <span>👶</span>
+      <h3>Pediatrics</h3>
+      <p>Specialized medical care for infants, children and adolescents.</p>
+    </div>
+
+    <div className="service-card">
+      <span>🩺</span>
+      <h3>Dermatology</h3>
+      <p>Diagnosis and treatment of skin, hair and nail conditions.</p>
+    </div>
+
+    <div className="service-card">
+      <span>🦴</span>
+      <h3>Orthopedics</h3>
+      <p>Treatment for bone, joint, muscle and mobility problems.</p>
+    </div>
+
+    <div className="service-card">
+      <span>🤰</span>
+      <h3>Gynecology</h3>
+      <p>Women's health, pregnancy and reproductive healthcare.</p>
+    </div>
+
+    <div className="service-card">
+      <span>🫁</span>
+      <h3>Pulmonology</h3>
+      <p>Specialized treatment for lung and respiratory conditions.</p>
+    </div>
+
+    <div className="service-card">
+      <span>🧬</span>
+      <h3>Endocrinology</h3>
+      <p>Expert care for diabetes, hormones and metabolic disorders.</p>
+    </div>
+
+  </div>
+
+</section>
+
+      {/* DOCTORS */}
+      <section className="doctors" id="doctors">
+
+        <span className="section-label">OUR MEDICAL TEAM</span>
+        <h2>Expert Doctors at Your Service</h2>
+        <p>Meet our experienced healthcare professionals.</p>
+
+        <div className="doctor-container">
+
+          {doctors.map((doctor, index) => (
+            <div className="doctor-card" key={index}>
+
+              <img src={doctor.image} alt={doctor.name} />
+
+              <div className="doctor-info">
+
+                <h3>{doctor.name}</h3>
+                <p className="specialty">{doctor.specialty}</p>
+                <small>{doctor.qualification}</small>
+
+                <div className="doctor-tags">
+                  <span>✚ Professional care</span>
+                  <span>♡ Consultation</span>
+                </div>
+
+                <div className="doctor-details">
+                  <div>
+                    <span>⭐</span>
+                    <small>Rating</small>
+                    <strong>4.8 out of 5</strong>
+                  </div>
+
+                  <div>
+                    <span>▣</span>
+                    <small>Experience</small>
+                    <strong>{doctor.experience}</strong>
+                  </div>
+                </div>
+
+                <button className="doctor-btn">
+                  Book Appointment →
+                </button>
+
+              </div>
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* FOOTER */}
+      <footer id="contact">
+        <h2>✚ MediConnect</h2>
+        <p>Your health, our commitment.</p>
+        <p>Contact us | About us | Privacy Policy</p>
+        <small>© 2026 MediConnect. All Rights Reserved.</small>
+      </footer>
+
+    </div>
+  )
+}
+
+export default App
