@@ -1,4 +1,5 @@
-
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Login from './LoginPage.jsx'
 import './App.css'
 
 const doctors = [
@@ -45,11 +46,13 @@ const doctors = [
     image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500'
   }
 ]
-
 function App() {
   return (
-    <div className="website">
+    <BrowserRouter>
+      <Routes>
 
+        <Route path="/" element={
+          <div className="website">
       {/* NAVIGATION */}
       <header className="navbar">
 
@@ -184,6 +187,61 @@ function App() {
       </section>
 
       {/* SERVICES */}
+
+{/* ABOUT US */}
+<section className="about" id="about">
+
+  <div className="about-content">
+    <span className="section-label">ABOUT MEDICONNECT</span>
+
+    <h2>Dedicated to Your Health and Well-being</h2>
+
+    <p>
+      At MediConnect, we believe everyone deserves access to
+      quality healthcare. Our experienced medical professionals
+      combine advanced technology with compassionate care to
+      support you and your family.
+    </p>
+
+    <p>
+      From routine check-ups to specialized treatments, we are
+      committed to making your healthcare journey comfortable,
+      reliable and personalized.
+    </p>
+
+    <a href="#doctors" className="about-btn">
+      MEET OUR DOCTORS →
+    </a>
+  </div>
+
+  <div className="about-highlights">
+    <div className="about-card">
+      <span>✚</span>
+      <h3>Quality Healthcare</h3>
+      <p>Reliable medical services focused on your well-being.</p>
+    </div>
+
+    <div className="about-card">
+      <span>♡</span>
+      <h3>Patient-centered Care</h3>
+      <p>Every patient receives attention and personalized care.</p>
+    </div>
+
+    <div className="about-card">
+      <span>✧</span>
+      <h3>Modern Facilities</h3>
+      <p>Advanced technology for better healthcare experiences.</p>
+    </div>
+
+    <div className="about-card">
+      <span>◷</span>
+      <h3>Always Available</h3>
+      <p>Healthcare support whenever you need assistance.</p>
+    </div>
+  </div>
+
+</section>
+
      
 {/* MEDICAL SPECIALTIES */}
 <section className="services" id="services">
@@ -315,7 +373,13 @@ function App() {
         <small>© 2026 MediConnect. All Rights Reserved.</small>
       </footer>
 
-    </div>
+</div>
+        } />
+
+        <Route path="/login" element={<Login />} />
+
+      </Routes>
+    </BrowserRouter>
   )
 }
 

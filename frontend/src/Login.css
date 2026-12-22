@@ -1,0 +1,149 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eff6fb;
+  padding: 30px 15px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 35px rgba(20, 50, 80, 0.10);
+  text-align: center;
+}
+
+.login-logo {
+  margin-bottom: 30px;
+}
+
+.login-logo span {
+  font-size: 35px;
+  color: #0875b9;
+}
+
+.login-logo h2 {
+  color: #102e4b;
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.login-logo small {
+  color: #748394;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.login-box h1 {
+  font-family: 'Playfair Display', serif;
+  color: #102e4b;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.login-box > p {
+  color: #748394;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.login-tabs {
+  display: flex;
+  background: #eff6fb;
+  padding: 5px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.login-tabs button {
+  flex: 1;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: #566777;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-tabs button.active {
+  background: #0875b9;
+  color: white;
+}
+
+.login-box form {
+  text-align: left;
+}
+
+.login-box form label {
+  display: block;
+  color: #102e4b;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.login-box form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce6ef;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.login-box form input:focus {
+  border-color: #0875b9;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #0875b9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #102e4b;
+}
+
+.register-link {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #748394;
+}
+
+.register-link a,
+.back-home {
+  color: #0875b9;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  .login-box {
+    padding: 30px 22px;
+  }
+}
