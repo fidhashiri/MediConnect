@@ -1501,3 +1501,11 @@ body {
     font-size: 9px;
   }
 }
+.dashboard-actions > .secondary {
+  width: 160px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
