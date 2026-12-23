@@ -741,3 +741,763 @@ footer small {
   font-size: 12px;
   line-height: 1.7;
 }
+
+/* =========================================
+   MEDICONNECT DASHBOARDS
+   Patient + Admin Portal
+========================================= */
+
+/* Page background and typography */
+
+body {
+  background: #f3f7fb !important;
+  color: #34485b;
+  font-family: 'DM Sans', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.dashboard {
+  width: 94%;
+  max-width: 1320px;
+  min-height: 100vh;
+  margin: 35px auto;
+  padding: 45px 5%;
+  background: #f7faff;
+  color: #34485b;
+  border: 1px solid #e6edf4;
+  border-radius: 18px;
+  box-shadow: 0 8px 35px rgba(16, 46, 75, 0.07);
+}
+
+/* Dashboard heading */
+
+
+/* CENTERED DASHBOARD HEADINGS */
+
+.dashboard-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  padding: 0 0 35px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #e4edf5;
+}
+
+.dashboard-heading > div:first-child {
+  width: 100%;
+  text-align: center;
+}
+
+.dashboard-heading .eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #0875b9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.dashboard-heading h1 {
+  color: #022b52;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 45px);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.dashboard-heading p {
+  color: #9eb3cb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ADMIN LOGOUT BUTTON */
+
+.dashboard-heading > .secondary {
+  align-self: flex-end;
+  margin-top: 15px;
+  margin-left: 850px;
+  margin-bottom: 10px;
+  
+}
+
+/* PATIENT HOME + LOGOUT BUTTONS */
+
+.dashboard-actions {
+  display: flex;
+  align-self: flex-end;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+  .dashboard-heading h1 {
+    font-size: 32px;
+  }
+
+  .dashboard-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Buttons */
+
+.dashboard button,
+.dashboard a {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.dashboard .primary,
+.dashboard button.primary {
+  background: #2d81b5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 23px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.dashboard .primary:hover {
+  background: #102e4b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(8, 117, 185, 0.17);
+}
+
+.dashboard button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.dashboard .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 19px;
+  background: rgb(35, 127, 189);
+  color: #d7dee2;
+  border: 1px solid #dce8f2;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.dashboard .secondary:hover {
+  background: #edf6fc;
+  border-color: #0875b9;
+}
+
+/* Dashboard panels */
+
+.dashboard .panel {
+  background: white;
+  border: 1px solid #e6edf4;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 22px rgba(16, 46, 75, 0.045);
+  scroll-margin-top: 25px;
+}
+
+.dashboard .panel h2 {
+  color: #102e4b;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.dashboard .section-label {
+  display: block;
+  color: #0875b9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.dashboard .muted {
+  color: #8493a2;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Forms */
+
+.dashboard .booking-form,
+.dashboard .doctor-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.dashboard label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #34485b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboard input,
+.dashboard select,
+.dashboard textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 11px 13px;
+  background: #fbfdff !important;
+  color: #34485b !important;
+  border: 1px solid #dce6ef !important;
+  border-radius: 8px;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.dashboard input:focus,
+.dashboard select:focus,
+.dashboard textarea:focus {
+  background: white !important;
+  border-color: #0875b9 !important;
+  box-shadow: 0 0 0 3px rgba(8, 117, 185, 0.09);
+}
+
+.dashboard input::placeholder {
+  color: #a1adba;
+}
+
+.dashboard .booking-form > button,
+.dashboard .doctor-form > button {
+  align-self: end;
+  min-height: 45px;
+}
+
+.dashboard .doctor-form {
+  margin-bottom: 30px;
+}
+
+.dashboard .doctor-form button {
+  width: fit-content;
+}
+
+/* Error messages */
+
+.dashboard .error {
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  background: #fff1f0;
+  color: #bd3b36;
+  border: 1px solid #ffd9d5;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* Tables */
+
+.dashboard .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 25px;
+  border: 1px solid #e7edf3;
+  border-radius: 11px;
+}
+
+.dashboard table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: white;
+  text-align: left;
+}
+
+.dashboard th {
+  padding: 16px 18px;
+  background: #f1f7fc;
+  color: #102e4b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e3ebf2;
+}
+
+.dashboard td {
+  padding: 17px 18px;
+  color: #536577;
+  font-size: 12px;
+  border-bottom: 1px solid #edf1f5;
+  vertical-align: middle;
+}
+
+.dashboard tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard tbody tr:hover {
+  background: #f8fbfe;
+}
+
+.dashboard td small {
+  display: block;
+  margin-top: 5px;
+  color: #8493a2;
+  font-size: 11px;
+}
+
+/* Appointment status badges */
+
+.dashboard .status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.dashboard .status.pending {
+  background: #fff5df;
+  color: #ad7415;
+}
+
+.dashboard .status.approved {
+  background: #e6f5ed;
+  color: #248452;
+}
+
+.dashboard .status.rejected {
+  background: #fff0ef;
+  color: #c24b46;
+}
+
+.dashboard .status.completed {
+  background: #eaf2ff;
+  color: #3868a5;
+}
+
+.dashboard .status.cancelled {
+  background: #f0f1f3;
+  color: #737d88;
+}
+
+/* Table action buttons */
+
+.dashboard .text-button {
+  padding: 7px 11px;
+  margin-right: 6px;
+  background: #edf6fc;
+  color: #045a8f;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dashboard .text-button:hover {
+  background: #00162400;
+  color: white;
+}
+
+.dashboard .text-button.danger {
+  background: #fff0ef;
+  color: #c24b46;
+}
+
+.dashboard .text-button.danger:hover {
+  background: #c24b46;
+  color: white;
+}
+
+/* Admin summary cards */
+
+.dashboard .summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.dashboard .summary-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 125px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e6edf4;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(16, 46, 75, 0.04);
+  transition: 0.25s;
+}
+
+.dashboard .summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(16, 46, 75, 0.09);
+}
+
+.dashboard .summary-card strong {
+  color: #0875b9;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+}
+
+.dashboard .summary-card span {
+  color: #748394;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Admin select */
+
+.dashboard td select {
+  min-width: 125px;
+  min-height: 36px;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 900px) {
+  .dashboard {
+    width: 96%;
+    padding: 35px 4%;
+  }
+
+  .dashboard .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard {
+    width: 100%;
+    margin: 0;
+    padding: 28px 16px;
+    border-radius: 0;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 32px;
+  }
+
+  .dashboard-actions {
+    width: 100%;
+  }
+  
+
+  .dashboard .panel {
+    padding: 21px 16px;
+  }
+
+  .dashboard .booking-form,
+  .dashboard .doctor-form {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .dashboard .booking-form > button,
+  .dashboard .doctor-form > button {
+    width: 100%;
+  }
+
+  .dashboard .summary-grid {
+    gap: 12px;
+  }
+
+  .dashboard .summary-card {
+    padding: 18px;
+    min-height: 105px;
+  }
+
+  .dashboard .summary-card strong {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   MEDICONNECT AUTHENTICATION PAGES
+   Registration + Login
+========================================= */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 45px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f7fb;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Registration card */
+
+.auth-card {
+  width: 100%;
+  max-width: 540px;
+  padding: 38px 45px;
+  background: #ffffff;
+  border: 1px solid #e5edf5;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(16, 46, 75, 0.08);
+}
+
+/* Brand */
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 35px;
+  text-decoration: none;
+  color: #102e4b;
+}
+
+.auth-brand-icon {
+  color: #0875b9;
+  font-size: 38px;
+}
+
+.auth-brand strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.auth-brand small {
+  display: block;
+  color: #748394;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+/* Heading */
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-heading .section-label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+
+.auth-heading h1 {
+  color: #102e4b;
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.auth-heading p {
+  color: #748394;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Form */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #34485b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auth-field label span {
+  color: #8997a5;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.auth-field input {
+  width: 100%;
+  height: 47px;
+  padding: 12px 14px;
+  background: #fbfdff;
+  color: #34485b;
+  border: 1px solid #dce6ef;
+  border-radius: 8px;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  transition: 0.25s;
+}
+
+.auth-field input::placeholder {
+  color: #a1adba;
+}
+
+.auth-field input:focus {
+  background: #ffffff;
+  border-color: #0875b9;
+  box-shadow: 0 0 0 3px rgba(8, 117, 185, 0.09);
+}
+
+/* Create account button */
+
+.auth-submit {
+  width: 100%;
+  height: 49px;
+  margin-top: 5px;
+  background: #0875b9;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.auth-submit:hover {
+  background: #102e4b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 17px rgba(8, 117, 185, 0.17);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Feedback */
+
+.auth-error,
+.auth-success {
+  margin-top: 17px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.auth-error {
+  color: #bd3b36;
+  background: #fff1f0;
+  border: 1px solid #ffd9d5;
+}
+
+.auth-success {
+  color: #248452;
+  background: #eaf7ef;
+  border: 1px solid #d0edda;
+}
+
+/* Login link */
+
+.auth-login {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 25px;
+  color: #748394;
+  font-size: 12px;
+}
+
+.auth-login a {
+  color: #0875b9;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-login a:hover {
+  text-decoration: underline;
+}
+
+/* Back to homepage */
+
+.back-home {
+  display: block;
+  width: fit-content;
+  margin: 23px auto 0;
+  color: #0875b9;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.back-home:hover {
+  color: #102e4b;
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+  .auth-page {
+    padding: 20px 14px;
+    align-items: flex-start;
+  }
+
+  .auth-card {
+    padding: 30px 22px;
+    margin-top: 15px;
+  }
+
+  .auth-heading h1 {
+    font-size: 30px;
+  }
+
+  .auth-field label span {
+    font-size: 9px;
+  }
+}

@@ -1,13 +1,46 @@
-import { useState } from 'react'
-import './Login.css'
+
+
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from './AuthContext';
+import './Login.css';
 
 function Login() {
+  const [role, setRole] = useState('patient');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const [role, setRole] = useState('user')
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogin(e) {
+    e.preventDefault();
+
+    setError('');
+    setLoading(true);
+
+    try {
+      const loggedInUser = await login(email, password, role);
+
+      if (loggedInUser.role === 'admin') {
+        navigate('/admin-dashboard', { replace: true });
+      } else if (loggedInUser.role === 'patient') {
+        navigate('/', { replace: true });
+      } else {
+        setError('Invalid account role.');
+      }
+
+    } catch (err) {
+      setError(err.message || 'Login failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="login-page">
-
       <div className="login-box">
 
         <div className="login-logo">
@@ -16,68 +49,91 @@ function Login() {
           <small>HOSPITAL & HEALTHCARE</small>
         </div>
 
-        <h1>{role === 'user' ? 'Welcome Back!' : 'Admin Login'}</h1>
-<p>
-  {role === 'user'
-    ? 'Login to your MediConnect account'
-    : 'Login to your administrator account'}
-</p>
+        <h1>
+          {role === 'patient' ? 'Welcome Back!' : 'Admin Login'}
+        </h1>
 
-   <div className="login-tabs">
+        <p>
+          {role === 'patient'
+            ? 'Login to your MediConnect account'
+            : 'Login to your administrator account'}
+        </p>
 
-  <button
-    type="button"
-    className={role === 'user' ? 'active' : ''}
-    onClick={() => setRole('user')}
-  >
-    User Login
-  </button>
+        <div className="login-tabs">
+          <button
+            type="button"
+            className={role === 'patient' ? 'active' : ''}
+            onClick={() => {
+              setRole('patient');
+              setError('');
+            }}
+          >
+            Patient Login
+          </button>
 
-  <button
-    type="button"
-    className={role === 'admin' ? 'active' : ''}
-    onClick={() => setRole('admin')}
-  >
-    Admin Login
-  </button>
+          <button
+            type="button"
+            className={role === 'admin' ? 'active' : ''}
+            onClick={() => {
+              setRole('admin');
+              setError('');
+            }}
+          >
+            Admin Login
+          </button>
+        </div>
 
-</div>
-        <form>
-
+        <form onSubmit={handleLogin}>
           <label>Email Address</label>
+
           <input
             type="email"
             placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
             required
           />
 
           <label>Password</label>
+
           <input
             type="password"
             placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
             required
           />
 
-          <button type="submit" className="login-btn">
-            Login
+          <button
+            type="submit"
+            className="login-btn"
+            disabled={loading}
+          >
+            {loading ? 'Logging in...' : 'Login'}
           </button>
-
         </form>
 
-{role === 'user' && (
-  <p className="register-link">
-    New user? <a href="#">Create an account</a>
-  </p>
-)}
+        {error && (
+          <p className="login-error" role="alert">
+            {error}
+          </p>
+        )}
 
-        <a href="/" className="back-home">
+        {role === 'patient' && (
+          <p className="register-link">
+            New patient? <Link to="/register">Create an account</Link>
+          </p>
+        )}
+
+        <Link to="/" className="back-home">
           ← Back to Homepage
-        </a>
+        </Link>
 
       </div>
-
     </div>
-  )
+  );
 }
 
-export default Login
+export default Login;
